@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vikshu Foundation - Compassion in Action</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:italic,wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --parchment: #FDF5E6;
+        --terracotta: #9D4222;
+        --ochre: #DAA520;
+        --burnt-umber: #4B3621;
+        --moss: #4A5D23;
+        --wet-paper-tint: rgba(210, 190, 160, 0.4);
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--parchment);
+        color: var(--burnt-umber);
+        margin: 0;
+        overflow-x: hidden;
+      }
+      .font-serif-display {
+        font-family: 'DM Serif Display', serif;
+      }
+      .font-accent {
+        font-family: 'Marcellus', serif;
+      }
+
+      /* Custom Color Utilities */
+      .bg-terracotta { background-color: var(--terracotta); }
+      .text-terracotta { color: var(--terracotta); }
+      .bg-ochre { background-color: var(--ochre); }
+      .text-ochre { color: var(--ochre); }
+      .bg-parchment { background-color: var(--parchment); }
+      .bg-burnt-umber { background-color: var(--burnt-umber); }
+      .text-burnt-umber { color: var(--burnt-umber); }
+      .border-terracotta { border-color: var(--terracotta); }
+      .border-ochre { border-color: var(--ochre); }
+      .border-burnt-umber { border-color: var(--burnt-umber); }
+      
+      /* Wet Paper Texture Overlay */
+      .distressed-texture {
+        position: relative;
+        min-height: 100vh;
+      }
+      .distressed-texture::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: 
+          url('https://www.transparenttextures.com/patterns/papyurus-dark.png'),
+          url('https://www.transparenttextures.com/patterns/crumpled-paper.png'),
+          url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        opacity: 0.6;
+        pointer-events: none;
+        z-index: 100;
+        mix-blend-mode: multiply;
+      }
+
+      /* Simulation of 'dipped in water' folds and curves */
+      .wet-paper-folds {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+          linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(0,0,0,0.05) 50%, rgba(255,255,255,0) 100%),
+          linear-gradient(45deg, rgba(255,255,255,0) 0%, rgba(0,0,0,0.02) 25%, rgba(255,255,255,0) 50%);
+        background-size: 200% 200%;
+        filter: blur(20px);
+        opacity: 0.5;
+        pointer-events: none;
+        z-index: 98;
+      }
+      
+      /* Water stains and ripples */
+      .water-ripples {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(ellipse at 10% 10%, var(--wet-paper-tint) 0%, transparent 60%),
+                          radial-gradient(ellipse at 90% 80%, var(--wet-paper-tint) 0%, transparent 70%),
+                          radial-gradient(circle at 50% 50%, rgba(157, 66, 34, 0.03) 0%, transparent 80%);
+        pointer-events: none;
+        z-index: 99;
+      }
+
+      /* Wooden Texture */
+      .bg-wood-teak {
+        background-color: #2D1B0E;
+        background-image: url('https://www.transparenttextures.com/patterns/dark-wood.png');
+        background-blend-mode: multiply;
+      }
+
+      .wood-vignette {
+        background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.4) 100%);
+      }
+
+      /* Traditional Jaali Pattern */
+      .bg-jaali {
+        background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0l20 20-20 20L0 20z' fill='none' stroke='%23DAA520' stroke-width='0.5' stroke-opacity='0.1'/%3E%3C/svg%3E");
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.8s ease-out forwards;
+      }
+
+      @keyframes spin-slow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      .animate-spin-slow {
+        animation: spin-slow 60s linear infinite;
+      }
+
+      /* Infinite Marquee Animation */
+      @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      .animate-marquee {
+        animation: marquee 40s linear infinite;
+      }
+      .animate-marquee:hover {
+        animation-play-state: paused;
+      }
+
+      .border-ancient {
+        border-image: linear-gradient(to right, transparent, var(--ochre), transparent) 1;
+        border-bottom-width: 1px;
+      }
+
+      .glass-card {
+        background: rgba(253, 245, 230, 0.7);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(218, 165, 32, 0.3);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+
+      .ornate-inner-border {
+        position: relative;
+      }
+      .ornate-inner-border::after {
+        content: '';
+        position: absolute;
+        inset: 12px;
+        border: 1px solid rgba(157, 66, 34, 0.1);
+        border-radius: 2.5rem;
+        pointer-events: none;
+      }
+
+      /* Roadmap Custom Styles */
+      .roadmap-line {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent, var(--ochre), var(--terracotta), var(--ochre), transparent);
+        opacity: 0.3;
+      }
+      @media (max-width: 768px) {
+        .roadmap-line {
+          left: 30px;
+          transform: none;
+        }
+      }
+
+      /* Ornate Nav Button */
+      .nav-button-shubh {
+        background-color: var(--terracotta);
+        color: var(--parchment);
+        box-shadow: 0 10px 20px -5px rgba(157, 66, 34, 0.3);
+        border: 1px solid var(--ochre);
+      }
+      .nav-button-shubh:hover {
+        background-color: #8A381C;
+        box-shadow: 0 15px 30px -5px rgba(157, 66, 34, 0.5);
+        transform: translateY(-2px);
+      }
+      
+      /* Mandala Background */
+      .bg-mandala-faint {
+        background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='100' r='90' fill='none' stroke='%23DAA520' stroke-width='0.5' stroke-opacity='0.05'/%3E%3Ccircle cx='100' cy='100' r='70' fill='none' stroke='%23DAA520' stroke-width='0.5' stroke-opacity='0.05'/%3E%3Ccircle cx='100' cy='100' r='50' fill='none' stroke='%23DAA520' stroke-width='0.5' stroke-opacity='0.05'/%3E%3Cpath d='M100 0 L100 200 M0 100 L200 100 M29 29 L171 171 M29 171 L171 29' stroke='%23DAA520' stroke-width='0.5' stroke-opacity='0.05'/%3E%3C/svg%3E");
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="distressed-texture">
+    <div class="wet-paper-folds"></div>
+    <div class="water-ripples"></div>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
